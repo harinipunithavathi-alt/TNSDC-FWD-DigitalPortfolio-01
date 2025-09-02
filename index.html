@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Graphic Designing Portfolio</title>
+
+  <style>
+
+    /* ===== CSS STYLING ===== */
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      margin: 0;
+
+      background: #f8f9fa;
+
+      color: #333;
+
+    }
+
+    header {
+
+      background: #222;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 30px;
+
+    }
+
+    header h1 {
+
+      margin-bottom: 10px;
+
+    }
+
+    section {
+
+      padding: 30px 20px;
+
+    }
+
+    section h2 {
+
+      border-left: 5px solid #ff6b6b;
+
+      padding-left: 10px;
+
+      color: #222;
+
+    }
+
+    ul {
+
+      list-style: square inside;
+
+    }
+
+    #preview {
+
+      display: none;
+
+      margin-top: 15px;
+
+      border: 2px solid #ccc;
+
+      padding: 8px;
+
+      border-radius: 10px;
+
+      max-width: 200px;
+
+    }
+
+    form input, form textarea, form button {
+
+      width: 100%;
+
+      padding: 10px;
+
+      margin: 8px 0;
+
+      border: 1px solid #ccc;
+
+      border-radius: 8px;
+
+    }
+
+    form button {
+
+      background: #ff6b6b;
+
+      color: white;
+
+      border: none;
+
+      cursor: pointer;
+
+      font-weight: bold;
+
+    }
+
+    form button:hover {
+
+      background: #e55353;
+
+    }
+
+    #successMsg {
+
+      display: none;
+
+      color: green;
+
+      font-weight: bold;
+
+      margin-top: 10px;
+
+    }
+
+    footer {
+
+      background: #222;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 15px;
+
+      margin-top: 20px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <header>
+
+    <h1>My Graphic Designing Portfolio</h1>
+
+    <p>Creative Designer | Logo Maker | Branding</p>
+
+  </header>
+
+  <!-- Upload Image Section -->
+
+  <section style="text-align: center;">
+
+    <h2>Upload Your Image</h2>
+
+    <input type="file" id="imageUpload" accept="image/*"><br>
+
+    <img id="preview" alt="Preview">
+
+  </section>
+
+  <!-- About Section -->
+
+  <section>
+
+    <h2>About Me</h2>
+
+    <p>Hello! I’m a passionate graphic designer specialized in creating unique and eye-catching designs. I work on branding, social media designs, and creative projects.</p>
+
+  </section>
+
+  <!-- Skills Section -->
+
+  <section>
+
+    <h2>My Skills</h2>
+
+    <ul>
+
+      <li>Logo Designing</li>
+
+      <li>Photoshop Editing</li>
+
+      <li>Illustrator Vector Art</li>
+
+      <li>Poster & Flyer Design</li>
+
+      <li>Social Media Graphics</li>
+
+    </ul>
+
+  </section>
+
+  <!-- Services Section -->
+
+  <section>
+
+    <h2>Services</h2>
+
+    <p>I provide custom design services including logos, branding kits, posters, and digital artwork tailored to your needs.</p>
+
+  </section>
+
+  <!-- Contact Section -->
+
+  <section>
+
+    <h2>Contact Me</h2>
+
+    <form id="contactForm">
+
+      <label>Name:</label>
+
+      <input type="text" name="name" required>
+
+      <label>Email:</label>
+
+      <input type="email" name="email" required>
+
+      <label>Message:</label>
+
+      <textarea name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+    <p id="successMsg">✅ Message Sent Successfully!</p>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p>&copy; 2025 My Graphic Designing Portfolio</p>
+
+  </footer>
+
+  <!-- JavaScript -->
+
+  <script>
+
+    // Image Preview
+
+    const imageUpload = document.getElementById('imageUpload');
+
+    const preview = document.getElementById('preview');
+
+    imageUpload.addEventListener('change', function(event) {
+
+      const file = event.target.files[0];
+
+      if (file) {
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+          preview.src = e.target.result;
+
+          preview.style.display = "block";
+
+        };
+
+        reader.readAsDataURL(file);
+
+      }
+
+    });
+
+    // Contact Form Success Message
+
+    const contactForm = document.getElementById('contactForm');
+
+    const successMsg = document.getElementById('successMsg');
+
+    contactForm.addEventListener('submit', function(event) {
+
+      event.preventDefault();
+
+      successMsg.style.display = "block";
+
+      contactForm.reset();
+
+      setTimeout(() => { successMsg.style.display = "none"; }, 3000);
+
+    });
+
+  </script>
+
+</body>
+
+</html>
